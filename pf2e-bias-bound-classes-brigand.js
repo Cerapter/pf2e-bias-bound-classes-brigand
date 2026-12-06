@@ -43,3 +43,41 @@ function updateRoundOutDuration(item) {
         });
     }
 }
+
+Hooks.once("init", () => {
+  if (game.system.id === "sf2e") {
+    const UUID_REDIRECTS = {
+      "Compendium.pf2e-bias-bound-classes-brigand.feats": "Compendium.pf2e-bias-bound-classes-brigand.sf2e-feats",
+      "Compendium.pf2e-bias-bound-classes-brigand.abilities": "Compendium.pf2e-bias-bound-classes-brigand.sf2e-abilities",
+    };
+
+    for (const [from, to] of Object.entries(UUID_REDIRECTS)) {
+      CONFIG.compendium.uuidRedirects[from] = to;
+    }
+  }
+
+  // Now, you might be wondering why CONFIG.PF2E works here, but then I have to arrange this dork-ass system-specific UUID resolution.
+  // Yeah, same.
+  const systemSpecUUID = game.system.id === "sf2e" ? "sf2e.conditions" : "pf2e.conditionitems";
+  CONFIG.PF2E.brigandExploits ??= [];
+  CONFIG.PF2E.brigandExploits.push(
+    {
+        "value": `Compendium.${systemSpecUUID}.Item.i3OJZU2nk64Df3xm`,
+        "predicate": [
+            "parent:origin:brigand:exploits:clumsy"
+        ]
+    },
+    {
+        "value": `Compendium.${systemSpecUUID}.Item.MIRkyAjyBeXivMa7`,
+        "predicate": [
+            "parent:origin:brigand:exploits:enfeebled"
+        ]
+    },
+    {
+        "value": `Compendium.${systemSpecUUID}.Item.e1XGnhKNSQIm5IXg`,
+        "predicate": [
+            "parent:origin:brigand:exploits:stupefied"
+        ]
+    }
+  );
+});
